@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xarb Fragrance | Haute Parfumerie</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            background-color: #050505;
+            --card-bg: Black;
+            --text-light:gold;
+            --text-muted: gold;
+            --border-gold: rgba(232, 181, 13, 0.25);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: var(--bg-dark); color: var(--text-light); font-family: 'Montserrat', sans-serif; line-height: 1.6; }
+        h1, h2, h3, .brand-logo { font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif; letter-spacing: 2px; }
+        a { color: inherit; text-decoration: none; transition: all 0.3s ease; }
+
+        /* Header */
+        header {
+            position: fixed; top: 0; width: 100%; display: flex; justify-content: space-between; align-items: center;
+            padding: 22px 8%; background: rgba(10, 10, 10, 0.92); backdrop-filter: blur(12px); z-index: 1000; border-bottom: 1px solid var(--border-gold);
+        }
+        .brand-logo { font-size: 1.8rem; font-weight: 700; color: var(--primary-gold); text-transform: uppercase; }
+        nav ul { display: flex; list-style: none; gap: 35px; font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; }
+        nav ul li a:hover { color: var(--primary-gold); }
+        .cart-btn { border: 1px solid var(--primary-gold); padding: 8px 20px; border-radius: 30px; font-size: 0.75rem; letter-spacing: 2px; color: var(--primary-gold); text-transform: uppercase; }
+        .cart-btn:hover { background: var(--primary-gold); color: var(--bg-dark); }
+
+        /* Hero */
+        .hero {
+            height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+            padding: 0 20px; background: radial-gradient(circle at center, #1c1810 0%, #0a0a0a 100%);
+        }
+        .hero-subtitle { color: var(--primary-gold); font-size: 0.85rem; letter-spacing: 5px; text-transform: uppercase; margin-bottom: 15px; }
+        .hero-title { font-size: 3.5rem; margin-bottom: 25px; color: bisque; max-width: 800px; line-height: 1.2; }
+        .hero-desc { font-size: 0.95rem; color: var(--text-muted); max-width: 600px; margin-bottom: 40px; font-weight: 300; }
+        .btn-gold { padding: 15px 42px; border: 1px solid var(--primary-gold); color: var(--primary-gold); font-size: 0.8rem; letter-spacing: 3px; text-transform: uppercase; }
+        .btn-gold:hover { background: var(--primary-gold); color: var(--bg-dark); box-shadow: 0 0 25px rgba(212, 175, 55, 0.4); }
+
+        /* Product Collection */
+        .collection { padding: 120px 8%; text-align: center; }
+        .section-title { font-size: 2.5rem; color: var(--primary-gold); margin-bottom: 15px; text-transform: uppercase; }
+        .section-desc { color: var(--text-muted); font-size: 0.9rem; letter-spacing: 1px; max-width: 600px; margin: 0 auto 70px; }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; }
+        .product-card {
+            background: var(--card-bg); border: 1px solid var(--border-gold); border-radius: 4px; padding: 30px; text-align: center;
+            transition: transform 0.4s ease, border-color 0.4s ease; display: flex; flex-direction: column; justify-content: space-between;
+        }
+        .product-card:hover { transform: translateY(-10px); border-color: var(--primary-gold); }
+        .product-name { font-size: 1.4rem; color: #ffffff; margin-bottom: 8px; text-transform: uppercase; }
+        .product-notes { color: var(--primary-gold); font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 12px; }
+        .product-summary { color: var(--text-muted); font-size: 0.85rem; margin-bottom: 20px; font-weight: 300; }
+        .product-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 15px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+        .product-price { font-family: 'san serif', serif; font-size: 1.2rem; color: #ffffff; }
+        .add-cart-btn { font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; color: var(--primary-gold); border: 1px solid var(--border-gold); padding: 8px 16px; }
+        .add-cart-btn:hover { background: var(--primary-gold); color: var(--bg-dark); }
+
+        /* Footer */
+        footer { background: #050505; padding: 60px 8% 40px; text-align: center; }
+        .footer-logo { font-size: 2rem; color: var(--primary-gold); margin-bottom: 20px; }
+        .copyright { font-size: 0.75rem; color: #555; padding-top: 30px; border-top: 1px solid rgba(255, 255, 255, 0.05); }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="brand-logo">XARB</div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#collection">Collection</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+        <a href="#bag" class="cart-btn">Bag (0)</a>
+    </header>
+
+    <section class="hero" id="home">
+        <p class="hero-subtitle">Haute Parfumerie</p>
+        <h1 class="hero-title">The Art of Unforgettable Presence</h1>
+        <p class="hero-desc">Indulge in the luxury of Xarb Fragrance. Artisanal scents designed to evoke emotion, sophistication, and timeless elegance.</p>
+        <a href="#collection" class="btn-gold">Explore Collection</a>
+    </section>
+
+    <section class="collection" id="collection">
+        <h2 class="section-title">The Master Collection</h2>
+        <p class="section-desc">Handcrafted blends of rare botanicals and essential oils.</p>
+
+        <div class="product-grid">
+            <!-- Extreme -->
+            <div class="product-card">
+                <h3 class="product-name">Extreme</h3>
+                <div class="product-notes">Black Pepper • Smoked Amber • Leather</div>
+                <p class="product-summary">An intense composition for those who make an undeniable statement of strength.</p>
+                <div class="product-bottom"><span class="product-price">Rs:1800</span><a href="#" class="add-cart-btn">Add to Bag</a></div>
+            </div>
+            <!-- Ocean -->
+            <div class="product-card">
+                <h3 class="product-name">Ocean</h3>
+                <div class="product-notes">Sea Breeze • Fresh Citrus • Driftwood</div>
+                <p class="product-summary">An invigorating scent capturing the fresh vitality of deep ocean currents.</p>
+                <div class="product-bottom"><span class="product-price">Rs:1500</span><a href="#" class="add-cart-btn">Add to Bag</a></div>
+            </div>
+            <!-- White Musk -->
+            <div class="product-card">
+                <h3 class="product-name">White Musk</h3>
+                <div class="product-notes">Pure Velvet Musk • White Lily • Jasmine</div>
+                <p class="product-summary">A delicate, clean, and soft fragrance that wraps around you like second skin.</p>
+                <div class="product-bottom"><span class="product-price">Rs:1500</span><a href="#" class="add-cart-btn">Add to Bag</a></div>
+            </div>
+            <!-- Eternity -->
+            <div class="product-card">
+                <h3 class="product-name">Eternity</h3>
+                <div class="product-notes">Golden Oud • Bourbon Vanilla • Sandalwood</div>
+                <p class="product-summary">Rich, mystical, and deeply hypnotic. Formulated to linger through time.</p>
+                <div class="product-bottom"><span class="product-price">Rs:1650</span><a href="#" class="add-cart-btn">Add to Bag</a></div>
+            </div>
+            <!-- Queen Rules -->
+            <div class="product-card">
+                <h3 class="product-name">Queen Rules</h3>
+                <div class="product-notes">Damask Rose • Rich Patchouli • Royal Amber</div>
+                <p class="product-summary">An opulent floral scent crafted to exude royal confidence and elegance.</p>
+                <div class="product-bottom"><span class="product-price">Rs:1800</span><a href="#" class="add-cart-btn">Add to Bag</a></div>
+            </div>
+            <!-- Revive -->
+            <div class="product-card">
+                <h3 class="product-name">Revive</h3>
+                <div class="product-notes">Crushed Mint • Bergamot • Cedar Leaf</div>
+                <p class="product-summary">A vibrant, restorative blend created to stimulate the mind and rejuvenate.</p>
+                <div class="product-bottom"><span class="product-price">Rs:2000</span><a href="#" class="add-cart-btn">Add to Bag</a></div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="footer-logo">XARB FRAGRANCE</div>
+        <h1>Follow us on are instagram page <a href="https://www.instagram.com/xarb_fragrance/">xarb_fragnance</a>
+        <h3>We deals with all type of fragnance demands and custom fragnance.</h3>
+        <p class="copyright">&copy; 2026 Xarb Fragrance. All rights reserved.</p>
+    </footer>
+</body>
+</html>
